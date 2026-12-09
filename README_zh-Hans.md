@@ -32,9 +32,12 @@
 <div align="center">
 <table>
 <tr>
-<td><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/images/home-dark.jpg"><img src="./docs/images/home-light.jpg" width="210" alt="Home"></picture></td>
-<td><img src="./docs/images/settings-light.jpg" width="210" alt="Settings"></td>
-<td><img src="./docs/images/widgets.jpg" width="210" alt="Widgets"></td>
+<td><img src="./docs/images/home-zh_hans.jpg" width="210" alt="Home"></td>
+<td><img src="./docs/images/settings-zh_hans.jpg" width="210" alt="Settings"></td>
+</tr>
+<tr>
+<td><img src="./docs/images/widgets-1.jpg" width="210" alt="Widgets 1"></td>
+<td><img src="./docs/images/widgets-2.jpg" width="210" alt="Widgets 2"></td>
 </tr>
 </table>
 </div>
