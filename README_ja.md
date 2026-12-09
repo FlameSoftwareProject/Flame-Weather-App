@@ -36,8 +36,8 @@
 <td><img src="./docs/images/settings-ja.jpg" width="210" alt="Settings"></td>
 </tr>
 <tr>
-<td><img src="./docs/images/widgets-1.jpg" width="210" alt="Widgets 1"></td>
-<td><img src="./docs/images/widgets-2.jpg" width="210" alt="Widgets 2"></td>
+<td><img src="./docs/images/widgets-ja-1.jpg" width="210" alt="Widgets 1"></td>
+<td><img src="./docs/images/widgets-ja-2.jpg" width="210" alt="Widgets 2"></td>
 </tr>
 </table>
 </div>
