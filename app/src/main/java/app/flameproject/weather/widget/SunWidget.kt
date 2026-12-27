@@ -69,8 +69,8 @@ class SunWeatherWidget : GlanceAppWidget() {
 
     override val previewSizeMode: PreviewSizeMode = SizeMode.Responsive(
         setOf(
-            androidx.compose.ui.unit.DpSize(250.dp, 110.dp),
-            androidx.compose.ui.unit.DpSize(500.dp, 180.dp)
+            androidx.compose.ui.unit.DpSize(250.dp, 200.dp),
+            androidx.compose.ui.unit.DpSize(500.dp, 230.dp)
         )
     )
 
@@ -231,7 +231,7 @@ private fun SunWeatherContent(
                 .fillMaxSize()
                 .background(ColorProvider(tileBg))
                 .cornerRadius(minOf(size.height / 2, 64.dp))
-                .padding(horizontal = 20.dp, vertical = 12.dp)
+                .padding(horizontal = 18.dp, vertical = 12.dp)
         ) {
             if (snapshot == null) {
                 Box(modifier = GlanceModifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -284,7 +284,11 @@ private fun SunWeatherContent(
                                 text = formatSunTime(context, widgetZone(snapshot), phase.next.instant),
                                 style = TextStyle(
                                     color = ColorProvider(tileFg),
-                                    fontSize = if (size.height >= 150.dp) 36.sp else 30.sp,
+                                    fontSize = when {
+                                        size.height >= 210.dp -> 40.sp
+                                        size.height >= 180.dp -> 36.sp
+                                        else -> 32.sp
+                                    },
                                     fontWeight = FontWeight.Bold
                                 ),
                                 maxLines = 1
@@ -294,14 +298,16 @@ private fun SunWeatherContent(
                                 phase.next.instant
                             ).toMinutes().coerceAtLeast(0)
                             val hoursLeft = ((minutesLeft + 30) / 60).toInt()
-                            Text(
-                                text = context.getString(R.string.widget_sun_in_hours, hoursLeft),
-                                style = TextStyle(
-                                    color = ColorProvider(tileFg.copy(alpha = 0.8f)),
-                                    fontSize = 13.sp
-                                ),
-                                maxLines = 1
-                            )
+                            if (size.height >= 175.dp) {
+                                Text(
+                                    text = context.getString(R.string.widget_sun_in_hours, hoursLeft),
+                                    style = TextStyle(
+                                        color = ColorProvider(tileFg.copy(alpha = 0.8f)),
+                                        fontSize = 13.sp
+                                    ),
+                                    maxLines = 1
+                                )
+                            }
                         }
                     }
                     Spacer(modifier = GlanceModifier.width(12.dp))
@@ -316,7 +322,7 @@ private fun SunWeatherContent(
                         Image(
                             provider = ImageProvider(bitmap),
                             contentDescription = null,
-                            modifier = GlanceModifier.size(width = 118.dp, height = 68.dp)
+                            modifier = GlanceModifier.size(width = 118.dp, height = 84.dp)
                         )
                     } else {
                         Image(

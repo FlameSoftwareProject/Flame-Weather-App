@@ -256,7 +256,7 @@ private fun CurrentWideContent(
             Column(
                 modifier = GlanceModifier
                     .fillMaxSize()
-                    .padding(start = 18.dp, top = 14.dp, end = 18.dp, bottom = 22.dp)
+                    .padding(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 14.dp)
             ) {
             Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.Vertical.Top) {
                 Column(modifier = GlanceModifier.defaultWeight()) {
@@ -301,7 +301,7 @@ private fun CurrentWideContent(
                     modifier = GlanceModifier.padding(top = 10.dp, start = 2.dp)
                 )
             }
-            if (widgetHeight >= 180.dp) snapshot.feelsLikeTemperature?.let { feels ->
+            if (widgetHeight >= 200.dp) snapshot.feelsLikeTemperature?.let { feels ->
                 Box(
                     modifier = GlanceModifier
                         .background(ColorProvider(palette.onMain.copy(alpha = 0.16f)))
@@ -319,7 +319,7 @@ private fun CurrentWideContent(
                     )
                 }
             }
-            if (widgetHeight >= 163.dp && widgetWidth >= 340.dp) {
+            if (widgetHeight >= 195.dp && widgetWidth >= 340.dp) {
                 val parts = buildList {
                     snapshot.dewPointTemperature?.let { dew ->
                         add("${context.getString(R.string.metric_dew_point)} ${formatTemp(dew, unit)}°")
@@ -345,7 +345,7 @@ private fun CurrentWideContent(
                     )
                 }
             }
-            if (widgetHeight >= 180.dp) {
+            if (widgetHeight >= 215.dp) {
                 Spacer(modifier = GlanceModifier.height(4.dp))
                 Text(
                     text = updatedText(context, snapshot),
@@ -643,14 +643,14 @@ private fun HourlyWeatherContent(
             val tileWidth = (size.width - 8.dp * (hourCount - 1)) / hourCount
             val tileRadius = minOf(tileWidth * 0.30f, 28.dp)
             val chartHeight = when {
-                size.height >= 200.dp -> 84.dp
-                size.height >= 170.dp -> 64.dp
-                size.height >= 140.dp -> 48.dp
-                size.height >= 120.dp -> 36.dp
+                size.height >= 240.dp -> 96.dp
+                size.height >= 210.dp -> 80.dp
+                size.height >= 185.dp -> 64.dp
+                size.height >= 165.dp -> 48.dp
                 else -> 0.dp
             }
             Column(modifier = GlanceModifier.fillMaxSize()) {
-                if (size.height >= 150.dp) {
+                if (size.height >= 180.dp) {
                     Row(
                         modifier = GlanceModifier
                             .fillMaxWidth()
